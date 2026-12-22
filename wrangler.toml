@@ -1,0 +1,12 @@
+name = "glow-salon-demo"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "glow-salon-demo"
+database_id = "<YOUR_D1_DATABASE_ID>"
