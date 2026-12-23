@@ -9,6 +9,8 @@ const env = parseEnv(readFileSync('.env', 'utf8'));
 const missing = NAMES.filter((n) => !env[n]);
 if (missing.length) console.log('Not set, skipped:', missing.join(', '));
 const secrets = Object.fromEntries(NAMES.filter((n) => env[n]).map((n) => [n, env[n]]));
+// False alarm: the command is a fixed string and the secrets are passed over stdin.
+// nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
 const r = spawnSync('npx wrangler secret bulk', {
   shell: true, input: JSON.stringify(secrets), stdio: ['pipe', 'inherit', 'inherit'], env: { ...process.env, ...env },
 });
