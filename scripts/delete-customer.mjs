@@ -12,5 +12,7 @@ const sql = [
   `DELETE FROM waitlist WHERE phone = '${phone}'`,
   `DELETE FROM contacts WHERE phone = '${phone}'`,
 ].join('; ');
+// False alarm: the only input in the command is the phone number, checked above to be 8 to 15 digits.
+// nosemgrep: javascript.lang.security.audit.spawn-shell-true.spawn-shell-true
 const r = spawnSync(`npx wrangler d1 execute glow-salon-demo ${flag === '--local' ? '--local' : '--remote'} -y --command "${sql}"`, { shell: true, stdio: 'inherit' });
 process.exit(r.status ?? 1);
